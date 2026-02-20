@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Yut 💜</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#e0b3ff,#c77dff);
+    color:white;
+    overflow-x:hidden;
+}
+
+.contenido{
+    position:relative;
+    z-index:10;
+    padding:35px 22px 70px 22px;
+    max-width:500px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:25px;
+    text-shadow:0 0 8px rgba(0,0,0,0.4);
+}
+
+p{
+    font-size:17px;
+    line-height:1.9;
+    text-align:justify;
+    text-align-last:center;
+    text-shadow:0 0 6px rgba(0,0,0,0.4);
+}
+
+.boton{
+    display:block;
+    margin:35px auto 0 auto;
+    padding:18px 20px;
+    font-size:18px;
+    background: linear-gradient(45deg,#ff4d6d,#ff1e56);
+    color:white;
+    border:none;
+    border-radius:40px;
+    width:100%;
+    max-width:300px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+.boton small{
+    display:block;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.corazon{
+    position:fixed;
+    font-size:24px;
+    pointer-events:none;
+    z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenido">
+    <h1>Yut 💜</h1>
+
+    <p>
+    Yut, me gusta estar contigo,<br><br>
+    porque a tu lado todo se siente más ligero.<br><br>
+    Quiero ser tu apoyo cuando el mundo te pese,
+    la persona a la que puedas acudir cuando necesites llorar.<br><br>
+    Y si no logro consolarte,
+    entonces me quedaré contigo,
+    llorando a tu lado,
+    porque no quiero que enfrentes nada sola.<br><br>
+    Quiero ser alguien en quien confíes sin miedo,
+    alguien con quien puedas hablar de todo,
+    desde lo más pequeño hasta lo que más te duela.<br><br>
+    Quiero reír contigo en los días felices
+    y abrazarte fuerte en los días difíciles.<br><br>
+    Y por eso hoy te pregunto, con el corazón sincero…<br><br>
+    <strong>¿quieres volver a ser mi novia?</strong>
+    </p>
+
+    <button class="boton" onclick="window.location.href='https://wa.me/522382756509'">
+        Dame tu respuesta
+        <small>toca aquí</small>
+    </button>
+</div>
+
+<script>
+const cantidad = 15; // más corazones pero aún fluido
+const size = 24;
+const corazones = [];
+
+for(let i=0;i<cantidad;i++){
+    let div=document.createElement("div");
+    div.className="corazon";
+    div.innerHTML="❤️";
+    document.body.appendChild(div);
+
+    corazones.push({
+        el:div,
+        x:Math.random()*(window.innerWidth-size),
+        y:Math.random()*(window.innerHeight-size),
+        dx:(Math.random()-0.5)*1.8,
+        dy:(Math.random()-0.5)*1.8
+    });
+}
+
+function animar(){
+    for(let i=0;i<corazones.length;i++){
+        let c=corazones[i];
+        c.x+=c.dx;
+        c.y+=c.dy;
+
+        if(c.x<=0||c.x>=window.innerWidth-size) c.dx*=-1;
+        if(c.y<=0||c.y>=window.innerHeight-size) c.dy*=-1;
+
+        c.el.style.left=c.x+"px";
+        c.el.style.top=c.y+"px";
+    }
+    requestAnimationFrame(animar);
+}
+
+animar();
+</script>
+
+</body>
+</html>
